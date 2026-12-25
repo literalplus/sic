@@ -24,6 +24,15 @@ public class SicProperties {
     private boolean statsdEnabled;
     private String statsdHost;
     private int statsdPort;
+    private boolean secureAuthCookie = true;
+
+    public boolean isSecureAuthCookie() {
+        return secureAuthCookie;
+    }
+
+    public void setSecureAuthCookie(boolean secureAuthCookie) {
+        this.secureAuthCookie = secureAuthCookie;
+    }
 
     public String getRegisterSecret() {
         return registerSecret;
