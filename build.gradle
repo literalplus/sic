@@ -54,7 +54,7 @@ dependencies {
     implementation 'org.webjars:angular-ui-bootstrap:1.1.1-1'
     implementation 'org.webjars:angular-ui-router:0.2.17'
     implementation 'org.webjars:bootswatch-paper:3.3.5+4'
-    implementation 'org.webjars.npm:lodash:4.11.1'
+    implementation 'org.webjars.npm:lodash:4.18.1'
     implementation 'org.webjars:ngInfiniteScroll:1.2.1'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
