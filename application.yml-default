@@ -3,7 +3,7 @@
 
 spring:
   datasource:
-    url: jdbc:mysql://localhost/sic
+    url: jdbc:postgresql://localhost:5432/sic
     username: sic
     password: my-very-secure-password
 sic:

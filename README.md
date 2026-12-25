@@ -23,8 +23,8 @@ cp application.yml-default application.yml
 ````
 
 Then, you need to edit the `application.yml` config file with your favourite editor and insert database credentials.
-sic was built for use with MySQL or MariaDB. You do not need to perform any database setup except for creating the
-database you named in your config file. (`sic` by default)
+sic uses PostgreSQL 17.6. You do not need to perform any database setup except for creating the database you named in
+your config file. (`sic` by default)
 
 You can then run the application either using Gradle directly:
 
