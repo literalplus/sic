@@ -1,15 +1,15 @@
 package li.l1t.sic.model;
 
-import org.hibernate.annotations.Where;
+import org.hibernate.annotations.SQLRestriction;
 import org.hibernate.validator.constraints.Length;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.Table;
-import javax.validation.Valid;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.validation.Valid;
 
 /**
  * Represents a sic quote, associated with a person.
@@ -19,7 +19,7 @@ import javax.validation.Valid;
  */
 @Entity
 @Table(name = "sic_quote")
-@Where(clause = "deleted=false")
+@SQLRestriction("deleted=false")
 public class Quote extends IdentifiableEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "person_id", updatable = false, nullable = false)

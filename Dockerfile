@@ -1,4 +1,4 @@
-FROM docker.io/eclipse-temurin:27-jdk-alpine as jre-build
+FROM docker.io/eclipse-temurin:25.0.5.1_2-jdk-alpine AS jre-build
 
 # Create a custom Java runtime
 # https://github.com/adoptium/containers/issues/80
@@ -18,23 +18,25 @@ RUN $JAVA_HOME/bin/jlink \
          --add-modules java.management \
          --add-modules java.instrument \
          --add-modules jdk.unsupported \
+         --add-modules jdk.crypto.ec \
          --strip-java-debug-attributes \
          --no-man-pages \
          --no-header-files \
          --compress=2 \
          --output /javaruntime
 
-FROM docker.io/gradle:7.6-jdk17 AS build
+FROM docker.io/eclipse-temurin:17.0.21.1_2-jdk AS build
 
+WORKDIR /workspace
 COPY . .
 
-RUN gradle build
+RUN ./gradlew --no-daemon build
 
 FROM docker.io/alpine:3 AS run
 ENV JAVA_HOME=/opt/java/openjdk
 ENV PATH "${JAVA_HOME}/bin:${PATH}"
 COPY --from=jre-build /javaruntime $JAVA_HOME
-COPY --from=build /home/gradle/build/libs/sic.jar /sic.jar
+COPY --from=build /workspace/build/libs/sic.jar /sic.jar
 
 RUN chmod a+rx /opt /opt/java && chmod -R a+rX "$JAVA_HOME" \
     && chmod a+rx "$JAVA_HOME/bin/java" && chmod a+r /sic.jar \

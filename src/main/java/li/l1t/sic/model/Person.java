@@ -2,9 +2,9 @@ package li.l1t.sic.model;
 
 import org.hibernate.validator.constraints.Length;
 
-import javax.persistence.Entity;
-import javax.persistence.Table;
-import javax.validation.Valid;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.validation.Valid;
 
 /**
  * Represents a person sic quotes are associated with. Note that these are referred to as people in plural.
