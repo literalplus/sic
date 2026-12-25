@@ -13,7 +13,9 @@ all quotes with a specific rating.
 
 ## Installation
 
-To install _sic_, you first need to build it: (assuming you're on GNU/Linux, other platforms work similarly)
+To install _sic_, you first need Java 17 or later and Node.js 22 with npm available on `PATH`, then build it
+(assuming you're on GNU/Linux, other platforms work similarly). The Gradle build uses system Node.js so it also works
+on NixOS, where downloaded generic Linux Node.js binaries cannot run:
 
 ````bash
 git clone https://github.com/literalplus/sic.git

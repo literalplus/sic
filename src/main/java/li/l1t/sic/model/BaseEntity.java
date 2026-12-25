@@ -5,10 +5,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
-import java.sql.Timestamp;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * Base class for database entities with creation date and last update columns included.
@@ -18,19 +15,18 @@ import java.util.Date;
  */
 @MappedSuperclass
 public class BaseEntity {
-    @Temporal(TemporalType.TIMESTAMP)
     @CreationTimestamp
     @Column(name = "creation_date", updatable = false, nullable = false)
-    private Date creationDate;
+    private LocalDateTime creationDate;
     @UpdateTimestamp
     @Column(name = "last_updated")
-    private Timestamp lastUpdated;
+    private LocalDateTime lastUpdated;
 
-    public Date getCreationDate() {
+    public LocalDateTime getCreationDate() {
         return creationDate;
     }
 
-    public Timestamp getLastUpdated() {
+    public LocalDateTime getLastUpdated() {
         return lastUpdated;
     }
 }
