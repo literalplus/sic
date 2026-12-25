@@ -1,5 +1,7 @@
 package li.l1t.sic.config;
 
+import io.micrometer.core.instrument.MeterRegistry;
+import li.l1t.sic.security.auth.AuthRateLimitFilter;
 import li.l1t.sic.security.auth.JwtAuthenticationFilter;
 import li.l1t.sic.security.auth.TokenHandler;
 import li.l1t.sic.service.UserService;
@@ -32,10 +34,12 @@ public class WebSecurityConfiguration {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, AuthRateLimitProperties rateLimitProperties,
+                                                   MeterRegistry meterRegistry) throws Exception {
         http
                 .authorizeHttpRequests(authorize -> authorize.anyRequest().permitAll())
                 .addFilterBefore(new JwtAuthenticationFilter(tokenHandler), UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(new AuthRateLimitFilter(rateLimitProperties, meterRegistry), UsernamePasswordAuthenticationFilter.class)
                 .csrf(AbstractHttpConfigurer::disable); // We use Bearer auth
         return http.build();
     }

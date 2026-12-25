@@ -3,6 +3,7 @@ package li.l1t.sic.security.auth;
 import io.jsonwebtoken.Jwts;
 import li.l1t.sic.misc.PersistentTokenGenerator;
 import li.l1t.sic.model.GuestUser;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
@@ -39,7 +40,11 @@ public class TokenHandler {
         if(GuestUser.NAME.equals(username)) {
             return GuestUserDetails.INSTANCE;
         }
-        return userDetailsService.loadUserByUsername(username);
+        UserDetails user = userDetailsService.loadUserByUsername(username);
+        if (!user.isEnabled()) {
+            throw new DisabledException("User is disabled");
+        }
+        return user;
     }
 
     public String createTokenForUser(Principal user) {
