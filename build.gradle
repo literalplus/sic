@@ -51,7 +51,7 @@ dependencies {
     implementation 'io.dropwizard.metrics:metrics-core:4.2.40'
 
     implementation 'org.webjars:jquery:2.1.4'
-    implementation 'org.webjars:angular-ui-bootstrap:1.1.1-1'
+    implementation 'org.webjars:angular-ui-bootstrap:2.5.0'
     implementation 'org.webjars:angular-ui-router:0.2.17'
     implementation 'org.webjars:bootswatch-paper:3.3.5+4'
     implementation 'org.webjars.npm:lodash:4.11.1'
